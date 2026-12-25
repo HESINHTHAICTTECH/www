@@ -70,6 +70,7 @@ input,select,button,.go{border-radius:.3rem}
 #login .see{display:flex;align-items:center;gap:.5rem;font-weight:400;color:var(--mut)}
 #login .see input{width:auto}
 #go{padding:.8rem;border-radius:.5rem}
+body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -78,6 +79,7 @@ input,select,button,.go{border-radius:.3rem}
 <nav><button id="tabS">Học viên</button><button id="tabA">Đăng nhập Admin</button></nav>
 <h1>Hệ Sinh Thái CT Tech</h1>
 <p>Kho đề kiểm tra và thi thử theo môn. Chọn môn, rồi bấm “Làm bài”.</p>
+<p style="font-weight:600;font-size:1.15rem;color:#ffe27a">Gia sư Trần Nguyễn Chí Cường</p>
 <div id="stats"></div>
 <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </header>
@@ -108,6 +110,7 @@ input,select,button,.go{border-radius:.3rem}
 <form id="cf" hidden><strong>Lớp học</strong><div class="bar"><input name="name" required maxlength="60" placeholder="Tên lớp (VD: 12A1)" aria-label="Tên lớp"><input name="code" required pattern="[A-Za-z0-9\-]{6,20}" title="6 đến 20 chữ, số hoặc dấu gạch" placeholder="Mã lớp (từ 6 ký tự)" aria-label="Mã lớp"><button class="pri">Thêm lớp</button></div><div id="classes" class="act"></div></form>
 <div class="wrap"><div id="chips"></div>
 <div id="list">Đang tải danh sách đề…</div></div>
+<footer style="text-align:center;color:var(--mut);margin-top:2rem;font-size:.9rem">© 2026 Hệ Sinh Thái CT Tech. Bản quyền thuộc gia sư Trần Nguyễn Chí Cường.<br>Nghiêm cấm sao chép, phát tán khi chưa được phép.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -119,6 +122,7 @@ const SUBJECTS=["Toán","Ngữ văn","Tiếng Anh","Vật lí","Hoá học","Sin
 const $=s=>document.querySelector(s),f=$("#f");
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let classes=[],cls=null,code="",askClass=null,exams=[],loaded=false,isAdmin=false,adminView=false,sub="Tất cả",editId=null,askDel=null;
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){return null}};
 const say=t=>$("#msg").textContent=t;
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);return e}
 function render(){
@@ -160,7 +164,8 @@ async function load(){
   if(error){$("#list").textContent="Không tải được đề. Hãy kiểm tra URL, key và đã chạy file SQL chưa.";return}
   exams=data;loaded=true;
   classes=isAdmin?(await sb.from("classes").select("*").order("name")).data||[]:[];
-  if(cls){const res=await sb.rpc("vao_lop",{ma:code});if(!res.error)cls=res.data}
+  if(cls){const res=await sb.rpc("vao_lop",{ma:code});if(!res.error){cls=res.data;if(!cls){code="";store("ct_lop","")}}}
+  else if(code){const res=await sb.rpc("vao_lop",{ma:code});if(res.data)cls=res.data;else if(!res.error){code="";store("ct_lop","")}}
   render();
 }
 async function checkAdmin(){
@@ -205,9 +210,9 @@ $("#join").onsubmit=async e=>{
   const {data,error}=await sb.rpc("vao_lop",{ma});
   if(error){say("Không kiểm tra được mã lớp. Hãy thử lại.");return}
   if(!data){say("Không tìm thấy lớp có mã này.");return}
-  cls=data;code=ma;sub="Tất cả";form.reset();say("");render();
+  cls=data;code=ma;store("ct_lop",ma);sub="Tất cả";form.reset();say("");render();
 };
-$("#leave").onclick=()=>{cls=null;code="";sub="Tất cả";render()};
+$("#leave").onclick=()=>{cls=null;code="";store("ct_lop","");sub="Tất cả";render()};
 $("#cf").onsubmit=async e=>{
   e.preventDefault();
   const form=e.target;
@@ -224,10 +229,17 @@ async function removeClass(id){
 $("#add").onclick=()=>openForm();
 $("#cancel").onclick=()=>f.hidden=true;
 $("#q").oninput=render;
-$("#tabS").onclick=()=>{adminView=false;say("");render()};
-$("#tabA").onclick=()=>{adminView=true;say("");render()};
+$("#tabS").onclick=()=>{adminView=false;store("ct_tab","");say("");render()};
+$("#tabA").onclick=()=>{adminView=true;store("ct_tab","a");say("");render()};
+code=store("ct_lop")||"";adminView=store("ct_tab")==="a";
 render();checkAdmin().then(load);
 </script>
 
+<script>
+// Hạn chế sao chép (chỉ có tác dụng răn đe)
+const ngoaiO=e=>!e.target.closest?.("input,textarea");
+["contextmenu","copy","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(ngoaiO(e))e.preventDefault()}));
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["u","s"].includes(e.key.toLowerCase()))e.preventDefault()});
+</script>
 </body>
 </html>
