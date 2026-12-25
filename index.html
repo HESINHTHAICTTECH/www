@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hệ Sinh Thái CT Tech</title>
+<meta name="claude:search" content="Hệ Sinh Thái CT Tech là trang LMS đăng link kiểm tra, thi thử theo môn học. Người học lọc theo môn, tìm đề và mở link làm bài; người quản trị có khu riêng để thêm, sửa, xoá đề. Giao diện kiểu bảng phấn xanh, cột môn học bên trái.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--card:#fff;--ink:#161a3a;--mut:#5b6185;--line:#dde1f2;--brand:#4338ca;--on:#fff;--hi:#ffcf4a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1122;--card:#1a1d36;--ink:#eceeff;--mut:#a3a8cc;--line:#2d3154;--brand:#a5a0ff;--on:#14123a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1122;--card:#1a1d36;--ink:#eceeff;--mut:#a3a8cc;--line:#2d3154;--brand:#a5a0ff;--on:#14123a}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:1rem 1rem 3rem}
+header{background:linear-gradient(125deg,#1e1b64,#4338ca 65%,#0e7490);color:#fff;border-radius:1.5rem;padding:clamp(1.2rem,5vw,2.8rem);margin-bottom:1.2rem}
+header nav{display:flex;gap:.4rem;justify-content:flex-end;flex-wrap:wrap;margin-bottom:1.5rem}
+header nav button{background:#ffffff1f;border-color:#ffffff40;color:#fff}
+h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:800;line-height:1.15;margin:0}
+header p{margin:.6rem 0 1.2rem;max-width:32rem;color:#dfe0ff}
+#stats{font-weight:600;color:var(--hi)}
+.dots{display:flex;gap:.6rem;margin-top:1rem}.dots i{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid #ffffff80}.dots i:nth-child(2){background:var(--hi);border-color:var(--hi)}
+input,select,button,.go{font:inherit;border-radius:.8rem;border:1px solid var(--line);padding:.65rem 1rem;background:var(--card);color:var(--ink)}
+button,.go{cursor:pointer;font-weight:600}button:hover,.go:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.pri,.go{background:var(--brand);border-color:var(--brand);color:var(--on);text-decoration:none;text-align:center}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap}.bar input{flex:1;min-width:12rem}
+#chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.4rem}
+#chips button{border-radius:2rem;padding:.4rem .9rem;font-size:.9rem}
+#chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+header nav button[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#1e1b64}
+form{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;margin:1rem 0;display:grid;gap:.7rem}
+#login{max-width:24rem;margin-inline:auto}
+#gate{margin-bottom:1rem;font-weight:600;text-align:center}
+#out{margin-bottom:1rem}
+#list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+#list>p{grid-column:1/-1;text-align:center;color:var(--mut);padding:2rem}
+.row{display:flex;flex-direction:column;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.1rem;overflow-wrap:anywhere}
+.row .info{flex:1}.row strong{font-size:1.1rem;line-height:1.35;display:block}
+.row small{display:block;color:var(--mut);margin-top:.3rem}
+.tag{align-self:flex-start;background:hsl(var(--h) 70% 42%);color:#fff;border-radius:.6rem;padding:.25rem .7rem;font-size:.85rem;font-weight:600}
+.act{display:flex;gap:.4rem;flex-wrap:wrap}.act .go{flex:1}
+#msg{font-weight:600;text-align:center;min-height:1.5em}
+
+/* bảng phấn */
+:root{--bg:#f7f8f3;--card:#fff;--ink:#17261f;--mut:#56685e;--line:#cfd8d0;--brand:#135c41;--on:#fff;--hi:#ffe27a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a15;--card:#18261f;--ink:#e8f1ea;--mut:#9db3a6;--line:#2c4236;--brand:#7fd6ad;--on:#0c1f16}}
+:root[data-theme=dark]{--bg:#101a15;--card:#18261f;--ink:#e8f1ea;--mut:#9db3a6;--line:#2c4236;--brand:#7fd6ad;--on:#0c1f16}
+header{background:#123d2d;border:.6rem solid #a9773f;border-radius:.4rem;text-align:center}
+header nav{margin-bottom:.8rem}header nav button{border-radius:.3rem}
+h1{font-family:"Patrick Hand",cursive;font-weight:400;font-size:clamp(2.4rem,9vw,4.4rem)}
+header p{margin-inline:auto;color:#d5eadf}.dots{display:none}
+input,select,button,.go{border-radius:.3rem}
+.wrap{display:grid;grid-template-columns:13rem 1fr;gap:1.2rem;align-items:start;margin-top:1rem}
+#chips{flex-direction:column;flex-wrap:nowrap;gap:0;margin:0;background:var(--card);border:1px solid var(--line)}
+#chips button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
+#chips button[aria-pressed=true]{background:var(--hi);color:#17261f}
+#list{display:block;background:var(--card);border:1px solid var(--line)}
+.row{flex-direction:row;flex-wrap:wrap;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+.row .info{min-width:11rem}
+.tag{align-self:center;background:none;color:var(--brand);border:2px solid var(--brand);border-radius:.3rem;width:6.5rem;text-align:center}
+.act .go{flex:none}
+@media(max-width:40rem){.wrap{grid-template-columns:1fr}#chips{flex-direction:row;overflow-x:auto}#chips button{flex:none;border:0}}
+#login{width:100%;max-width:24rem;margin:1.5rem auto;padding:0 1.6rem 1.6rem;border-radius:1rem;gap:1rem;overflow:hidden;box-shadow:0 1rem 2.5rem #0003}
+.lh{background:#123d2d;color:#fff;margin:0 -1.6rem;padding:1.4rem 1rem;text-align:center;border-bottom:.4rem solid #a9773f}
+.lh span{font-size:2.2rem}.lh h2{margin:.2rem 0;font-size:1.3rem}.lh small{color:#d5eadf}
+#login label{display:grid;gap:.35rem;font-weight:600}
+#login label input{width:100%;font-weight:400;background:var(--bg);border-radius:.5rem}
+#login .see{display:flex;align-items:center;gap:.5rem;font-weight:400;color:var(--mut)}
+#login .see input{width:auto}
+#go{padding:.8rem;border-radius:.5rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<nav><button id="tabS">Học viên</button><button id="tabA">Đăng nhập Admin</button></nav>
+<h1>Hệ Sinh Thái CT Tech</h1>
+<p>Kho đề kiểm tra và thi thử theo môn. Chọn môn, rồi bấm “Làm bài”.</p>
+<div id="stats"></div>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</header>
+<div id="gate" hidden></div>
+<form id="login" hidden>
+<div class="lh"><span aria-hidden="true">🔐</span><h2>Đăng nhập quản trị</h2><small>Dành riêng cho admin CT Tech</small></div>
+<label>Tên đăng nhập<input name="u" required autocomplete="username"></label>
+<label>Mật khẩu<input name="p" required minlength="6" type="password" autocomplete="current-password"></label>
+<label class="see"><input type="checkbox" onchange="this.form.elements.p.type=this.checked?'text':'password'">Hiện mật khẩu</label>
+<div id="err" role="alert"></div>
+<button class="pri" id="go">Đăng nhập</button>
+</form>
+<button id="out" hidden style="margin-bottom:1rem">Đăng xuất</button>
+<div class="bar"><input id="q" type="search" placeholder="Tìm tên đề" aria-label="Tìm tên đề"><button id="add" class="pri" hidden>Đăng đề mới</button></div>
+<form id="f" hidden>
+<input name="title" required maxlength="150" placeholder="Tên đề (VD: Thi thử giữa kỳ 1)" aria-label="Tên đề">
+<input name="subject" required maxlength="40" list="subs" placeholder="Môn học" aria-label="Môn học">
+<datalist id="subs"></datalist>
+<input name="url" required type="url" pattern="https://.*" placeholder="Link làm bài (https://…)" aria-label="Link làm bài">
+<select name="type" aria-label="Loại đề"><option>Kiểm tra</option><option>Thi thử</option></select>
+<select name="class_id" aria-label="Lớp"></select>
+<input name="note" maxlength="150" placeholder="Ghi chú: thời gian, lớp, hạn nộp" aria-label="Ghi chú">
+<div class="act"><button class="pri">Lưu đề</button><button type="button" id="cancel">Huỷ</button></div>
+</form>
+<div id="msg" role="status"></div>
+<form id="join"><div class="bar"><input name="code" required maxlength="20" placeholder="Nhập mã lớp" aria-label="Mã lớp"><button class="pri">Vào lớp</button></div></form>
+<div id="inclass" hidden class="bar" style="justify-content:space-between;align-items:center"><strong id="cname"></strong><button id="leave">Thoát lớp</button></div>
+<form id="cf" hidden><strong>Lớp học</strong><div class="bar"><input name="name" required maxlength="60" placeholder="Tên lớp (VD: 12A1)" aria-label="Tên lớp"><input name="code" required pattern="[A-Za-z0-9\-]{6,20}" title="6 đến 20 chữ, số hoặc dấu gạch" placeholder="Mã lớp (từ 6 ký tự)" aria-label="Mã lớp"><button class="pri">Thêm lớp</button></div><div id="classes" class="act"></div></form>
+<div class="wrap"><div id="chips"></div>
+<div id="list">Đang tải danh sách đề…</div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// DÁN THÔNG TIN DỰ ÁN SUPABASE CỦA BẠN VÀO ĐÂY (không dùng secret / service_role key)
+const SUPABASE_URL="https://omighjkxachjogxjcmpr.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9taWdoamt4YWNoam9neGpjbXByIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNzExMTMsImV4cCI6MjExMzc0NzExM30.yh9znAHyjSyF-virX9ypc1U7ESqL8-qDS0Wrz8o20Yc";
+
+const SUBJECTS=["Toán","Ngữ văn","Tiếng Anh","Vật lí","Hoá học","Sinh học","Lịch sử","Địa lí","Tin học","Công nghệ"];
+const $=s=>document.querySelector(s),f=$("#f");
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let classes=[],cls=null,code="",askClass=null,exams=[],loaded=false,isAdmin=false,adminView=false,sub="Tất cả",editId=null,askDel=null;
+const say=t=>$("#msg").textContent=t;
+function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);return e}
+function render(){
+  const manage=adminView&&isAdmin,locked=adminView&&!isAdmin;
+  $("#tabS").setAttribute("aria-pressed",!adminView);$("#tabA").setAttribute("aria-pressed",adminView);
+  $("#tabA").textContent=isAdmin?"Quản trị":"Đăng nhập Admin";
+  $("#login").hidden=!locked;$("#out").hidden=!manage;$("#add").hidden=!manage;
+  $(".wrap").hidden=locked;$("#add").parentElement.hidden=locked;
+  if(!manage)f.hidden=true;
+  $("#cf").hidden=!manage;$("#join").hidden=adminView||!!cls;$("#inclass").hidden=adminView||!cls;
+  $("#cname").textContent=cls?"Lớp "+cls.name:"";
+  const shown=manage?exams:cls?cls.exams:exams.filter(x=>!x.class_id);
+  const cn=id=>classes.find(c=>c.id===id)?.name;
+  const keep=f.elements.class_id.value;
+  f.elements.class_id.replaceChildren(el("option","Công khai (mọi người)",{value:""}),...classes.map(c=>el("option","Lớp "+c.name,{value:c.id})));
+  f.elements.class_id.value=keep;
+  $("#classes").replaceChildren(...classes.map(c=>el("button",askClass===c.id?`Bấm lần nữa để xoá lớp ${c.name}`:`${c.name}: ${c.code} ✕`,{type:"button",onclick:()=>removeClass(c.id)})));
+  $("#gate").hidden=!manage;$("#gate").textContent="Bạn đang ở khu quản trị.";
+  const all=[...new Set([...SUBJECTS,...shown.map(x=>x.subject)])];
+  $("#subs").replaceChildren(...all.map(s=>el("option","",{value:s})));
+  $("#chips").replaceChildren(...["Tất cả",...all].map(s=>{
+    const n=shown.filter(x=>s==="Tất cả"||x.subject===s).length;
+    const b=el("button",`${s} (${n})`,{onclick:()=>{sub=s;render()}});
+    b.setAttribute("aria-pressed",s===sub);return b}));
+  if(!loaded)return;
+  $("#stats").textContent=`${shown.length} đề, ${new Set(shown.map(x=>x.subject)).size} môn đang có`;
+  const q=$("#q").value.trim().toLowerCase();
+  const rows=shown.filter(x=>(sub==="Tất cả"||x.subject===sub)&&x.title.toLowerCase().includes(q)).map(x=>{
+    const r=el("div","",{className:"row"}),info=el("div","",{className:"info"}),act=el("div","",{className:"act"});
+    info.append(el("strong",x.title),el("small",[x.type,x.note,manage&&x.class_id?"Lớp "+cn(x.class_id):""].filter(Boolean).join(", ")));
+    if(x.url.startsWith("https://"))act.append(el("a","Làm bài",{className:"go",href:x.url,target:"_blank",rel:"noopener"}));
+    if(manage)act.append(el("button","Sửa",{onclick:()=>openForm(x)}),
+      el("button",askDel===x.id?"Bấm lần nữa để xoá":"Xoá",{onclick:()=>remove(x.id)}));
+    r.append(el("span",x.subject,{className:"tag"}),info,act);return r});
+  $("#list").replaceChildren(...(rows.length?rows:[el("p",shown.length?"Không có đề phù hợp.":"Chưa có đề nào.")]));
+}
+async function load(){
+  const {data,error}=await sb.from("exams").select("*").order("created_at",{ascending:false});
+  if(error){$("#list").textContent="Không tải được đề. Hãy kiểm tra URL, key và đã chạy file SQL chưa.";return}
+  exams=data;loaded=true;
+  classes=isAdmin?(await sb.from("classes").select("*").order("name")).data||[]:[];
+  if(cls){const res=await sb.rpc("vao_lop",{ma:code});if(!res.error)cls=res.data}
+  render();
+}
+async function checkAdmin(){
+  const {data:{session}}=await sb.auth.getSession();
+  isAdmin=false;
+  if(session){const {data}=await sb.from("admins").select("user_id").eq("user_id",session.user.id).maybeSingle();isAdmin=!!data}
+  render();return !!session;
+}
+function openForm(x){
+  editId=x?x.id:null;f.reset();
+  if(x)for(const k of ["title","subject","url","type","note","class_id"])f.elements[k].value=x[k]||"";
+  else if(sub!=="Tất cả")f.elements.subject.value=sub;
+  f.hidden=false;f.elements.title.focus();
+}
+async function remove(id){
+  if(askDel!==id){askDel=id;render();return}
+  askDel=null;
+  const {data,error}=await sb.from("exams").delete().eq("id",id).select();
+  say(error||!data.length?"Không xoá được đề.":"Đã xoá đề.");load();
+}
+f.onsubmit=async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  d.class_id=d.class_id?Number(d.class_id):null;
+  const {data,error}=await (editId?sb.from("exams").update(d).eq("id",editId):sb.from("exams").insert(d)).select();
+  if(error||!data.length){say("Không lưu được đề. Hãy kiểm tra quyền admin.");return}
+  f.hidden=true;say("Đã lưu đề.");load();
+};
+$("#login").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target;
+  const {error}=await sb.auth.signInWithPassword({email:((u)=>u.includes("@")?u:u+"@cttech.local")(form.elements.u.value.trim()),password:form.elements.p.value});
+  if(error){$("#err").textContent="Đăng nhập không thành công. Kiểm tra tên đăng nhập và mật khẩu.";return}
+  form.reset();form.elements.p.type="password";
+  await checkAdmin();await load();
+  $("#err").textContent=isAdmin?"":"Tài khoản này không có quyền admin.";
+};
+$("#out").onclick=async()=>{await sb.auth.signOut();isAdmin=false;say("Đã đăng xuất.");await load()};
+$("#join").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target,ma=form.elements.code.value.trim().toUpperCase();
+  const {data,error}=await sb.rpc("vao_lop",{ma});
+  if(error){say("Không kiểm tra được mã lớp. Hãy thử lại.");return}
+  if(!data){say("Không tìm thấy lớp có mã này.");return}
+  cls=data;code=ma;sub="Tất cả";form.reset();say("");render();
+};
+$("#leave").onclick=()=>{cls=null;code="";sub="Tất cả";render()};
+$("#cf").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target;
+  const {error}=await sb.from("classes").insert({name:form.elements.name.value.trim(),code:form.elements.code.value.trim().toUpperCase()});
+  if(error){say(error.code==="23505"?"Mã lớp này đã dùng.":"Không thêm được lớp.");return}
+  form.reset();say("Đã thêm lớp.");load();
+};
+async function removeClass(id){
+  if(askClass!==id){askClass=id;render();return}
+  askClass=null;
+  const {error}=await sb.from("classes").delete().eq("id",id);
+  say(error?"Không xoá được. Hãy xoá hoặc chuyển hết đề của lớp trước.":"Đã xoá lớp.");load();
+}
+$("#add").onclick=()=>openForm();
+$("#cancel").onclick=()=>f.hidden=true;
+$("#q").oninput=render;
+$("#tabS").onclick=()=>{adminView=false;say("");render()};
+$("#tabA").onclick=()=>{adminView=true;say("");render()};
+render();checkAdmin().then(load);
+</script>
+
+</body>
+</html>
